@@ -43,7 +43,7 @@ For custom tasks, you can reference the code in the `benchmark` folder. Inherit 
 1. Set up the Python environment:
    ```bash
    # Create and activate a Python 3.9 virtual environment
-   conda create -n <your_env_name> python=3.9
+   conda create -n AFlow python=3.9
 
    # Install dependencies
    pip install -r requirements.txt

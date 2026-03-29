@@ -3,7 +3,7 @@
 # @Author  : Zhaoyang
 # @Desc    : 
 
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, OpenAI
 from scripts.formatter import BaseFormatter, FormatError
 
 import yaml
@@ -15,7 +15,7 @@ class LLMConfig:
         self.model = config.get("model", "gpt-4o-mini")
         self.temperature = config.get("temperature", 1)
         self.key = config.get("key", None)
-        self.base_url = config.get("base_url", "https://oneapi.deepwisdom.ai/v1")
+        self.base_url = config.get("base_url", "http://localhost:8000/v1")
         self.top_p = config.get("top_p", 1)
 
 class LLMsConfig:
@@ -178,6 +178,7 @@ class AsyncLLM:
         # At this point, config should be an LLMConfig instance
         self.config = config
         self.aclient = AsyncOpenAI(api_key=self.config.key, base_url=self.config.base_url)
+        # self.client = OpenAI(api_key=self.config.key, base_url=self.config.base_url)
         self.sys_msg = system_msg
         self.usage_tracker = TokenUsageTracker()
         
@@ -191,13 +192,17 @@ class AsyncLLM:
 
         message.append({"role": "user", "content": prompt})
 
+        # import pdb; pdb.set_trace()
+
         response = await self.aclient.chat.completions.create(
             model=self.config.model,
             messages=message,
             temperature=self.config.temperature,
             top_p = self.config.top_p,
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}}
         )
-
+        
+        # import pdb; pdb.set_trace()
         # Extract token usage from response
         input_tokens = response.usage.prompt_tokens
         output_tokens = response.usage.completion_tokens

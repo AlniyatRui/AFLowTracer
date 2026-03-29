@@ -63,6 +63,7 @@ def parse_args():
         type=str,
         choices=list(EXPERIMENT_CONFIGS.keys()),
         required=True,
+        default="MATH",
         help="Dataset type",
     )
     parser.add_argument("--sample", type=int, default=4, help="Sample count")
@@ -85,13 +86,13 @@ def parse_args():
     parser.add_argument(
         "--opt_model_name",
         type=str,
-        default="claude-3-5-sonnet-20241022",
+        default="Qwen/Qwen3-8B",
         help="Specifies the name of the model used for optimization tasks.",
     )
     parser.add_argument(
         "--exec_model_name",
         type=str,
-        default="gpt-4o-mini",
+        default="Qwen/Qwen3-8B",
         help="Specifies the name of the model used for execution tasks.",
     )
     return parser.parse_args()

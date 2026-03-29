@@ -1,0 +1,80 @@
+{
+    "1": {
+        "score": 0.6218487394957983,
+        "success": {
+            "11": {
+                "modification": "add a prompt to guide the Custom method to use the self-consistency approach by generating multiple solutions and selecting the most frequent one, ensuring better accuracy in the final answer.",
+                "score": 0.7226890756302521
+            }
+        },
+        "failure": {
+            "4": {
+                "modification": "Add a prompt to guide the Custom method to use the self-consistency approach by generating multiple solutions and selecting the most frequent one, ensuring better accuracy in the final answer.",
+                "score": 0.0
+            }
+        }
+    },
+    "13": {
+        "score": 0.7142857142857143,
+        "success": {},
+        "failure": {
+            "14": {
+                "modification": "Add a self-consistency check and use the Programmer operator to validate the final answer.",
+                "score": 0.0
+            }
+        }
+    },
+    "11": {
+        "score": 0.7226890756302521,
+        "success": {},
+        "failure": {
+            "12": {
+                "modification": "Add a loop to generate multiple variations of the problem description for the custom method to improve diversity in the solutions and enhance the ensemble selection process.",
+                "score": 0.680672268907563
+            },
+            "13": {
+                "modification": "modify the custom method prompt to include a more specific instruction about handling geometric problems and using the Law of Cosines or other relevant theorems when solving for angles in isosceles triangles",
+                "score": 0.7142857142857143
+            },
+            "18": {
+                "modification": "delete the loop that generates multiple variations of the problem description for the custom method",
+                "score": 0.6302521008403361
+            }
+        }
+    },
+    "4": {
+        "score": 0.0,
+        "success": {},
+        "failure": {
+            "10": {
+                "modification": "Add a step to incorporate the Programmer operator to verify and refine the final solution using code execution.",
+                "score": 0.0
+            }
+        }
+    },
+    "12": {
+        "score": 0.680672268907563,
+        "success": {
+            "16": {
+                "modification": "Add a step to generate multiple prompts for the custom method and use the ScEnsemble operator to select the most consistent answer.",
+                "score": 0.7142857142857143
+            }
+        },
+        "failure": {
+            "19": {
+                "modification": "add a step to generate multiple variations of the problem description and use the ScEnsemble operator to select the most consistent answer, but also incorporate the Programmer operator to verify the final answer using symbolic computation",
+                "score": 0.0
+            }
+        }
+    },
+    "16": {
+        "score": 0.7142857142857143,
+        "success": {},
+        "failure": {
+            "20": {
+                "modification": "Add a new prompt to the prompt_custom to improve the clarity and structure of the solution, ensuring better alignment with the expected answer format and reducing ambiguity in the model's response.",
+                "score": 0.6974789915966386
+            }
+        }
+    }
+}
